@@ -1,0 +1,159 @@
+name: Diagnose Newgrounds thumbnails
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check public thumbnail URLs and limited current ID candidates
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import hashlib, re, time
+          import urllib.request, urllib.error, urllib.robotparser
+          from urllib.parse import urlsplit
+          from email.utils import parsedate_to_datetime
+          from datetime import datetime, timezone
+          import os
+
+          HOST = 'picon.ngfiles.com'
+          BASE = 'https://' + HOST
+          AGENT = 'PersonalNewgroundsRSS/1.0 (+https://github.com/nagatori-artworks/newgrounds-top-rss)'
+          known = [
+              ('documented PNG', BASE+'/59000/flash_59593_card.png?f1607717241'),
+              ('documented OGP JPEG', BASE+'/975000/flash_975797_card_fallback.jpg?f1744210648'),
+          ]
+          # IDs from the user's 2026-12-01 Daily and 2026-11-25 Weekly feeds.
+          # These are hypotheses, not verified OGP URLs.
+          samples = [
+              (1065305, 'Daily: Advent Chickendar 2026'),
+              (1065163, 'Daily: 2026/11/30/20:55'),
+              (1063850, 'Weekly: PUNCH PUNCH FOREVER Ep4'),
+          ]
+          summary = []
+          stopped = False
+          last = 0
+          interval = 2
+          transient = {408, 500, 502, 503, 504}
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+
+          def get(label, url, cap, image=False):
+              global stopped, last
+              p = urlsplit(url)
+              if stopped or p.scheme != 'https' or p.hostname != HOST:
+                  return 0, b'', ''
+              for n in range(3):
+                  time.sleep(max(0, interval - (time.monotonic()-last)))
+                  headers = {'User-Agent': AGENT, 'Accept': 'image/*' if image else 'text/plain,*/*;q=0.1'}
+                  if image:
+                      headers['Range'] = 'bytes=0-65535'
+                  retry_after = None
+                  try:
+                      last = time.monotonic()
+                      with opener.open(urllib.request.Request(url, headers=headers), timeout=20) as r:
+                          data = r.read(cap)
+                          mime = r.headers.get('Content-Type','')
+                          print(label, 'attempt=',n+1,'HTTP=',r.status,'type=',mime,'bytes_read=',len(data))
+                          return r.status, data, mime
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+                      retry_after = e.headers.get('Retry-After') if e.headers else None
+                      print(label,'attempt=',n+1,'HTTP=',status)
+                      e.close()
+                  except OSError as e:
+                      status=0
+                      print(label,'attempt=',n+1,'network_error=',str(e))
+                  if status in (401,403,429):
+                      stopped=True
+                      return status,b'',''
+                  if n==2 or status not in transient|{0}:
+                      return status,b'',''
+                  pause=(10,20)[n]
+                  if retry_after:
+                      try:
+                          requested=int(retry_after) if retry_after.isdigit() else (parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds()
+                          pause=max(pause,requested)
+                      except (ValueError,TypeError,OverflowError):
+                          stopped=True
+                          return status,b'',''
+                  if pause>60:
+                      stopped=True
+                      return status,b'',''
+                  time.sleep(pause)
+              return 0,b'',''
+
+          def kind(data):
+              if data.startswith(b'\x89PNG\r\n\x1a\n'):
+                  return 'PNG'
+              if data.startswith(b'\xff\xd8\xff'):
+                  return 'JPEG'
+              if data.startswith(b'RIFF') and data[8:12]==b'WEBP':
+                  return 'WebP'
+              return ''
+
+          status, body, mime = get('ROBOTS',BASE+'/robots.txt',500001)
+          rp = None
+          allowed = False
+          if status in (404,410):
+              allowed=True
+              summary.append('ROBOTS: file absent (HTTP '+str(status)+')')
+          elif status==200 and len(body)<=500000 and ('text/plain' in mime or re.search(rb'(?im)^\s*user-agent\s*:',body)) and not re.search(rb'(?i)<\s*(html|!doctype)',body):
+              rp=urllib.robotparser.RobotFileParser()
+              rp.parse(body.decode('utf-8',errors='replace').splitlines())
+              interval=max(2,rp.crawl_delay(AGENT) or 0)
+              rate=rp.request_rate(AGENT)
+              if rate and rate.requests:
+                  interval=max(interval,rate.seconds/rate.requests)
+              allowed=interval<=60
+              summary.append('ROBOTS: parsed; request interval '+str(interval)+' seconds')
+          else:
+              summary.append('ROBOTS: unavailable (HTTP '+str(status)+'); image tests skipped')
+
+          fingerprints={}
+          def check(label,url):
+              if stopped or not allowed or (rp is not None and not rp.can_fetch(AGENT,url)):
+                  summary.append(label+': SKIPPED (policy or host paused)')
+                  return 0,False
+              print(label,'URL=',url)
+              status,data,mime=get(label,url,65536,image=True)
+              fmt=kind(data)
+              if status in (200,206) and mime.lower().startswith('image/') and fmt:
+                  digest=hashlib.sha256(data).hexdigest()
+                  fingerprints.setdefault(digest,[]).append(label)
+                  summary.append(label+': image bytes PASS ('+fmt+'); '+url)
+                  print('PREFIX SHA256=',digest)
+                  return status,True
+              summary.append(label+': FAIL HTTP '+str(status)+'; type='+mime)
+              return status,False
+
+          controls=0
+          found=0
+          for label,url in known:
+              _,ok=check(label,url)
+              controls+=int(ok)
+          for ident,title in samples:
+              stem=f'{BASE}/{ident//1000*1000}/flash_{ident}'
+              status,ok=check(title+' PNG candidate',stem+'_card.png')
+              if not ok and status in (404,410) and not stopped:
+                  status,ok=check(title+' JPEG fallback candidate',stem+'_card_fallback.jpg')
+              found+=int(ok)
+          for digest, labels in fingerprints.items():
+              if len(labels)>1:
+                  summary.append('WARNING: identical sampled image bytes for '+', '.join(labels)+'; possible shared placeholder')
+          summary.append(f'Documented controls: {controls}/{len(known)}')
+          summary.append(f'Current ID candidates: {found}/{len(samples)}')
+          summary.append('Byte success alone does not establish correct artwork or actual OGP URL. No images stored or published.')
+          print('=== FINAL DIAGNOSTIC ===')
+          print('\n'.join(summary))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('## Thumbnail diagnostic\n\n'+'\n'.join('- '+s for s in summary)+'\n')
+          if not allowed or stopped or found!=len(samples) or controls!=len(known) or any(len(v)>1 for v in fingerprints.values()):
+              raise SystemExit('Thumbnail hypothesis not fully confirmed; see results.')
+          PY
