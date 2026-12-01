@@ -1,0 +1,220 @@
+name: Diagnose Newgrounds RSS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Inspect official feeds and three sample thumbnails
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import re, time, urllib.request, urllib.error, urllib.parse
+          import urllib.robotparser
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+
+          AGENT = 'PersonalNewgroundsRSS/1.0 (+https://github.com/nagatori-artworks/newgrounds-top-rss)'
+          FEEDS = {
+              'DAILY': ('https://rss.ngfiles.com/dailytop5.xml', 5),
+              'WEEKLY': ('https://rss.ngfiles.com/weeklytop10.xml', 10),
+          }
+          last = {}
+          stopped = set()
+          policies = {}
+          summary = []
+          delay = {}
+          transient = {408, 425, 500, 502, 503, 504}
+          def host(url):
+              return urllib.parse.urlsplit(url).hostname or ''
+          def trusted(url):
+              h = host(url)
+              return urllib.parse.urlsplit(url).scheme == 'https' and any(h == s or h.endswith('.'+s) for s in ('newgrounds.com','ngfiles.com','ungrounded.net'))
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if not trusted(newurl) or host(newurl) != host(req.full_url):
+                      raise urllib.error.HTTPError(req.full_url, code, 'cross-host or unsafe redirect; not followed', headers, fp)
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(SafeRedirect())
+          def request(label, url, limit=2_000_000, image=False):
+              h = host(url)
+              if not trusted(url) or h in stopped:
+                  print(label, 'SKIPPED (untrusted URL or host paused)')
+                  return 0, b'', ''
+              for attempt in range(1,4):
+                  wait = max(2, delay.get(h,0)) - (time.monotonic()-last.get(h,0))
+                  if wait > 0:
+                      time.sleep(wait)
+                  headers = {'User-Agent':AGENT, 'Accept':'image/*' if image else '*/*'}
+                  if image:
+                      headers['Range'] = 'bytes=0-1023'
+                  retry_after = None
+                  try:
+                      last[h] = time.monotonic()
+                      with opener.open(urllib.request.Request(url, headers=headers),timeout=20) as r:
+                          status = r.status
+                          mime = r.headers.get('Content-Type','')
+                          data = r.read(limit if image else limit+1)
+                          print(f'{label} attempt={attempt} HTTP={status} type={mime} bytes_read={len(data)}')
+                          if not image and len(data)>limit:
+                              print(label,'response exceeds diagnostic limit')
+                              return 0,b'',mime
+                          return status,data,mime
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+                      retry_after = e.headers.get('Retry-After') if e.headers else None
+                      print(f'{label} attempt={attempt} HTTP={status} {e.reason}')
+                      e.close()
+                  except (OSError, urllib.error.URLError, TimeoutError) as e:
+                      status = 0
+                      print(f'{label} attempt={attempt} network_error={e}')
+                  if status in (401,403,429):
+                      stopped.add(h)
+                      print(label,'access denied or rate limited; no further requests to this host')
+                      return status,b'',''
+                  if attempt == 3 or status not in transient|{0}:
+                      return status,b'',''
+                  pause = (10,20)[attempt-1]
+                  if retry_after:
+                      try:
+                          requested = int(retry_after) if retry_after.isdigit() else (parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds()
+                          pause = max(pause,requested)
+                      except (ValueError,TypeError,OverflowError):
+                          stopped.add(h)
+                          return status,b'',''
+                  if pause > 60:
+                      stopped.add(h)
+                      print(label,'Retry-After exceeds diagnostic budget')
+                      return status,b'',''
+                  print(label,'retry in',pause,'seconds')
+                  time.sleep(pause)
+              return 0,b'',''
+
+          def permitted(url):
+              h = host(url)
+              if not trusted(url) or h in stopped:
+                  return False
+              if h not in policies:
+                  status, body, mime = request('ROBOTS '+h,'https://'+h+'/robots.txt',limit=500_000)
+                  if status in (404,410):
+                      policies[h] = True
+                  elif status == 200 and ('text/plain' in mime or re.search(rb'(?im)^\s*user-agent\s*:',body)) and not re.search(rb'(?i)<\s*(html|!doctype)',body):
+                      rp = urllib.robotparser.RobotFileParser()
+                      rp.parse(body.decode('utf-8',errors='replace').splitlines())
+                      policies[h] = rp
+                      d = rp.crawl_delay(AGENT) or 0
+                      rate = rp.request_rate(AGENT)
+                      if rate and rate.requests:
+                          d = max(d,rate.seconds/rate.requests)
+                      delay[h] = d
+                  else:
+                      policies[h] = False
+                  print('ROBOTS policy',h,'available=',policies[h] is not False,'delay=',delay.get(h,0))
+              p = policies[h]
+              return delay.get(h,0)<=60 and (p is True or (p is not False and p.can_fetch(AGENT,url)))
+
+          class Metadata(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.images = {}
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag.lower()=='meta':
+                      k = (a.get('property') or a.get('name') or '').lower()
+                      v = a.get('content')
+                      if v and k in ('og:image:secure_url','og:image','twitter:image','twitter:image:src'):
+                          self.images.setdefault(k,v)
+              def best(self, url):
+                  for k in ('og:image:secure_url','og:image','twitter:image','twitter:image:src'):
+                      u = urllib.parse.urljoin(url,self.images.get(k,''))
+                      if k in self.images and trusted(u):
+                          return k,u
+                  return '', ''
+
+          def image_signature(data):
+              return (data.startswith(b'\xff\xd8\xff') or data.startswith(b'\x89PNG\r\n\x1a\n') or data.startswith((b'GIF87a',b'GIF89a')) or (data.startswith(b'RIFF') and data[8:12]==b'WEBP') or (len(data)>12 and data[4:8]==b'ftyp' and data[8:12] in (b'avif',b'avis',b'heic',b'mif1')))
+
+          sample = {}
+          feed_ok = {}
+          for name,(url,count) in FEEDS.items():
+              # Official syndicated feeds are intended for RSS clients.
+              status, data, mime = request(name,url)
+              valid = []
+              feed_ok[name] = False
+              try:
+                  if status != 200:
+                      raise ValueError('HTTP '+str(status))
+                  root = ET.fromstring(data)
+                  channel = root.find('channel')
+                  if root.tag!='rss' or channel is None:
+                      raise ValueError('not RSS 2.0')
+                  items = channel.findall('item')
+                  tagged = 0
+                  for item in items:
+                      title = (item.findtext('title') or '').strip()
+                      link = (item.findtext('link') or '').strip()
+                      if re.match(r'^\d+\.\s+\S',title) and re.fullmatch(r'https://www\.newgrounds\.com/portal/view/\d+/?',link):
+                          valid.append(link)
+                      if any(e.tag.split('}')[-1] in ('thumbnail','enclosure','image') or (e.tag.endswith('}content') and (e.get('medium')=='image' or (e.get('type') or '').startswith('image/'))) for e in item.iter()) or re.search(r'<img\b',item.findtext('description') or '',re.I):
+                          tagged += 1
+                  print(name,'lastBuildDate=',channel.findtext('lastBuildDate'),'items=',len(items),'valid=',len(valid),'image-tag candidates=',tagged)
+                  feed_ok[name] = len(items)==count and len(valid)==count
+                  sample[name] = valid[:(2 if name=='DAILY' else 1)]
+              except (ET.ParseError,ValueError) as e:
+                  print(name,'parse/check failed:',e)
+              summary.append(f'{name}: '+('PASS' if feed_ok[name] else 'FAIL')+f' ({len(valid)}/{count} valid)')
+
+          # If a feed is inaccessible, use known public entries from the
+          # previously downloaded RSS to isolate page accessibility.
+          defaults = {'DAILY':['https://www.newgrounds.com/portal/view/1065305','https://www.newgrounds.com/portal/view/1065163'], 'WEEKLY':['https://www.newgrounds.com/portal/view/1063850']}
+          urls = []
+          for name in FEEDS:
+              for u in sample.get(name) or defaults[name]:
+                  if u not in urls:
+                      urls.append(u)
+          page_pass = image_pass = 0
+          for i,u in enumerate(urls,1):
+              label = f'SAMPLE {i}'
+              print(label,'entry=',u)
+              if not permitted(u):
+                  summary.append(label+': SKIPPED (robots unavailable/disallowed or host paused)')
+                  continue
+              status, body, mime = request(label+' PAGE',u,limit=5_000_000)
+              if status != 200:
+                  summary.append(label+f': FAIL page HTTP {status}')
+                  continue
+              parser = Metadata()
+              parser.feed(body.decode('utf-8',errors='replace'))
+              key,img = parser.best(u)
+              if not img:
+                  summary.append(label+': FAIL no supported image metadata')
+                  continue
+              page_pass += 1
+              print(label,'metadata=',key,'image URL=',img)
+              if not permitted(img):
+                  summary.append(label+': image URL PASS, bytes SKIPPED (robots unavailable/disallowed or host paused)')
+                  continue
+              status,data,mime = request(label+' IMAGE',img,limit=1024,image=True)
+              if status in (200,206) and mime.lower().startswith('image/') and image_signature(data):
+                  image_pass += 1
+                  summary.append(label+': PASS (image URL and bytes)')
+              else:
+                  summary.append(label+f': image URL PASS, bytes FAIL HTTP {status} type={mime}')
+          print('=== FINAL DIAGNOSTIC ===')
+          for line in summary:
+              print(line)
+          print(f'Image URLs: {page_pass}/{len(urls)}; image data: {image_pass}/{len(urls)}')
+          print('No images saved, no RSS generated, no Pages deployment.')
+          import os
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('## Newgrounds diagnostic\n\n')
+              f.write('\n'.join('- '+s for s in summary)+'\n')
+              f.write(f'\nImage URLs: {page_pass}/{len(urls)}; image data: {image_pass}/{len(urls)}.\n')
+          if not all(feed_ok.values()) or image_pass!=len(urls):
+              raise SystemExit('One or more checks did not pass; inspect summary.')
+          PY
