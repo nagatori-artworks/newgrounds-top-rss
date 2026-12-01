@@ -1,4 +1,4 @@
-"""Generate a combined Newgrounds ranking RSS, retaining last good snapshots."""
+"""Generate a combined Newgrounds RSS with bounded ranking history."""
 import argparse
 import hashlib
 import html
@@ -24,6 +24,7 @@ SOURCES = {
     "daily": ("https://rss.ngfiles.com/dailytop5.xml", 5),
     "weekly": ("https://rss.ngfiles.com/weeklytop10.xml", 10),
 }
+HISTORY_LIMITS = {"daily": 8, "weekly": 3}
 CDN = "https://picon.ngfiles.com"
 AGENT = "PersonalNewgroundsRSS/1.0 (+https://github.com/nagatori-artworks/newgrounds-top-rss)"
 MEDIA = "http://search.yahoo.com/mrss/"
@@ -130,6 +131,41 @@ def merge_snapshot(previous, incoming):
     return incoming
 
 
+def normalize_rankings(rankings):
+    """Migrate the original single-snapshot state without losing any entries."""
+    result = {}
+    for kind, value in rankings.items():
+        if kind not in HISTORY_LIMITS:
+            raise ValueError(f"Unknown ranking: {kind}")
+        snapshots = [value] if isinstance(value, dict) else value
+        if not isinstance(snapshots, list):
+            raise ValueError("Invalid ranking history")
+        by_date = {}
+        for snap in snapshots:
+            date = snap["date"]
+            by_date[date] = merge_snapshot(by_date.get(date), snap)
+        if by_date:
+            result[kind] = [by_date[d] for d in sorted(by_date, reverse=True)[:HISTORY_LIMITS[kind]]]
+    return result
+
+
+def merge_history(kind, history, incoming):
+    """Keep the newest captured ranking periods, replacing same-date corrections."""
+    if history and incoming["date"] < history[0]["date"]:
+        return history
+    if history and incoming["date"] == history[0]["date"]:
+        return [merge_snapshot(history[0], incoming), *history[1:]]
+    return [incoming, *history][:HISTORY_LIMITS[kind]]
+
+
+def ranking_groups(state):
+    return sorted(
+        ((kind, snap) for kind, history in state["rankings"].items() for snap in history),
+        key=lambda kv: (kv[1]["date"], kv[0] == "daily"),
+        reverse=True,
+    )
+
+
 def image_candidates(ident):
     stem = f"{CDN}/{int(ident)//1000*1000}/flash_{ident}"
     return stem + "_card_fallback.jpg", stem + "_card.png"
@@ -184,7 +220,7 @@ def render(state):
     ET.SubElement(ch, f"{{{ATOM}}}link", {"href": PUBLIC_URL, "rel": "self", "type": "application/rss+xml"})
     ET.SubElement(ch, "lastBuildDate").text = format_datetime(datetime.fromisoformat(state["updated_at"]))
     # Newest ranking first; daily first on the same ranking date.
-    groups = sorted(state["rankings"].items(), key=lambda kv: (kv[1]["date"], kv[0] == "daily"), reverse=True)
+    groups = ranking_groups(state)
     for kind, snap in groups:
         label = kind.capitalize()
         for work in snap["items"]:
@@ -217,7 +253,9 @@ def atomic_write(path, data):
 def read_state():
     if not STATE.exists():
         return {"rankings": {}, "images": {}, "updated_at": None}
-    return json.loads(STATE.read_text(encoding="utf-8"))
+    state = json.loads(STATE.read_text(encoding="utf-8"))
+    state["rankings"] = normalize_rankings(state["rankings"])
+    return state
 
 
 def run():
@@ -231,10 +269,10 @@ def run():
             if status != 200:
                 raise ValueError(f"HTTP {status}")
             incoming = parse_feed(data, count)
-            previous = state["rankings"].get(kind)
-            state["rankings"][kind] = merge_snapshot(previous, incoming)
-            if state["rankings"][kind]["date"] != incoming["date"]:
+            previous = state["rankings"].get(kind, [])
+            if previous and incoming["date"] < previous[0]["date"]:
                 raise ValueError("Older snapshot received")
+            state["rankings"][kind] = merge_history(kind, previous, incoming)
             print(f"{kind}: {incoming['date']} ({count} entries)", flush=True)
         except (ValueError, ET.ParseError, TypeError, OSError, OverflowError) as e:
             failed.append(kind)
@@ -243,7 +281,7 @@ def run():
     if not state["rankings"]:
         raise SystemExit("Neither feed has a valid snapshot; no files changed.")
 
-    current = list(dict.fromkeys(w["id"] for snap in state["rankings"].values() for w in snap["items"]))
+    current = list(dict.fromkeys(w["id"] for _, snap in ranking_groups(state) for w in snap["items"]))
     missing = [ident for ident in current if not state["images"].get(ident)]
     if missing:
         try:
@@ -274,7 +312,8 @@ def run():
     atomic_write(FEED, data)
     atomic_write(SITE / "index.html", b'<!doctype html><html lang="en"><meta charset="utf-8"><title>Newgrounds ranking RSS</title><h1>Newgrounds ranking RSS</h1><p>Unofficial personal feed. All works and thumbnails belong to their respective owners.</p><p><a href="feed.xml">Subscribe to the combined RSS</a></p><p><a href="https://www.newgrounds.com/">Newgrounds</a></p></html>\n')
     atomic_write(SITE / ".nojekyll", b"")
-    count = sum(len(s["items"]) for s in state["rankings"].values())
+    count = sum(len(snap["items"]) for _, snap in ranking_groups(state))
+    print("Ranking history: " + ", ".join(f"{kind} {len(state['rankings'].get(kind, []))}/{limit} periods" for kind, limit in HISTORY_LIMITS.items()), flush=True)
     unresolved = [i for i in current if not state["images"].get(i)]
     if unresolved:
         print(f"::warning::Missing images ({len(unresolved)}): {', '.join(unresolved)}; entries retained and later runs will retry.")
