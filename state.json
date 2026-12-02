@@ -1,111 +1,229 @@
 {
   "rankings": {
-    "daily": {
-      "date": "2026-12-01",
-      "build": "2026-12-01T00:01:05-05:00",
-      "items": [
-        {
-          "rank": 1,
-          "id": "1065305",
-          "title": "Advent Chickendar 2026",
-          "link": "https://www.newgrounds.com/portal/view/1065305"
-        },
-        {
-          "rank": 2,
-          "id": "1065163",
-          "title": "2026/11/30/20:55",
-          "link": "https://www.newgrounds.com/portal/view/1065163"
-        },
-        {
-          "rank": 3,
-          "id": "1065256",
-          "title": "Simpson calling pick up phone",
-          "link": "https://www.newgrounds.com/portal/view/1065256"
-        },
-        {
-          "rank": 4,
-          "id": "1065260",
-          "title": "Parent-Teacher Conference",
-          "link": "https://www.newgrounds.com/portal/view/1065260"
-        },
-        {
-          "rank": 5,
-          "id": "1065203",
-          "title": "Kerminator 2: Judgement Frog",
-          "link": "https://www.newgrounds.com/portal/view/1065203"
-        }
-      ]
-    },
-    "weekly": {
-      "date": "2026-11-25",
-      "build": "2026-11-25T00:00:11-05:00",
-      "items": [
-        {
-          "rank": 1,
-          "id": "1063850",
-          "title": "PUNCH PUNCH FOREVER Ep4",
-          "link": "https://www.newgrounds.com/portal/view/1063850"
-        },
-        {
-          "rank": 2,
-          "id": "1063102",
-          "title": "PUNCH PUNCH FOREVER - ENGLISH DUB",
-          "link": "https://www.newgrounds.com/portal/view/1063102"
-        },
-        {
-          "rank": 3,
-          "id": "1063001",
-          "title": "WITCH ARC - KICKSTARTER TRAILER",
-          "link": "https://www.newgrounds.com/portal/view/1063001"
-        },
-        {
-          "rank": 4,
-          "id": "1063534",
-          "title": "Transformation!",
-          "link": "https://www.newgrounds.com/portal/view/1063534"
-        },
-        {
-          "rank": 5,
-          "id": "1063394",
-          "title": "Whiskers n' Mishaps #6 – T h e C o r e",
-          "link": "https://www.newgrounds.com/portal/view/1063394"
-        },
-        {
-          "rank": 6,
-          "id": "1063552",
-          "title": "Thorne Dance",
-          "link": "https://www.newgrounds.com/portal/view/1063552"
-        },
-        {
-          "rank": 7,
-          "id": "1064209",
-          "title": "Pokemon Ruby & Sapphire in 30 minutes ANIMATED",
-          "link": "https://www.newgrounds.com/portal/view/1064209"
-        },
-        {
-          "rank": 8,
-          "id": "1062997",
-          "title": "Hit the Road Dude",
-          "link": "https://www.newgrounds.com/portal/view/1062997"
-        },
-        {
-          "rank": 9,
-          "id": "1063916",
-          "title": "Babcia",
-          "link": "https://www.newgrounds.com/portal/view/1063916"
-        },
-        {
-          "rank": 10,
-          "id": "1063214",
-          "title": "Twilight Princess 20th Anniversary",
-          "link": "https://www.newgrounds.com/portal/view/1063214"
-        }
-      ]
-    }
+    "daily": [
+      {
+        "date": "2026-12-02",
+        "build": "2026-12-02T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1065385",
+            "title": "Tankmas ADVENTure 2026",
+            "link": "https://www.newgrounds.com/portal/view/1065385"
+          },
+          {
+            "rank": 2,
+            "id": "1065428",
+            "title": "Bear 🐔",
+            "link": "https://www.newgrounds.com/portal/view/1065428"
+          },
+          {
+            "rank": 3,
+            "id": "1065443",
+            "title": "Don't Kill the Wizard",
+            "link": "https://www.newgrounds.com/portal/view/1065443"
+          },
+          {
+            "rank": 4,
+            "id": "1065425",
+            "title": "Department of Ritual Compliance",
+            "link": "https://www.newgrounds.com/portal/view/1065425"
+          },
+          {
+            "rank": 5,
+            "id": "1065504",
+            "title": "ONGEZELLIG - SNOWBALLS (2026)",
+            "link": "https://www.newgrounds.com/portal/view/1065504"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "build": "2026-12-01T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1065305",
+            "title": "Advent Chickendar 2026",
+            "link": "https://www.newgrounds.com/portal/view/1065305"
+          },
+          {
+            "rank": 2,
+            "id": "1065163",
+            "title": "2026/11/30/20:55",
+            "link": "https://www.newgrounds.com/portal/view/1065163"
+          },
+          {
+            "rank": 3,
+            "id": "1065256",
+            "title": "Simpson calling pick up phone",
+            "link": "https://www.newgrounds.com/portal/view/1065256"
+          },
+          {
+            "rank": 4,
+            "id": "1065260",
+            "title": "Parent-Teacher Conference",
+            "link": "https://www.newgrounds.com/portal/view/1065260"
+          },
+          {
+            "rank": 5,
+            "id": "1065203",
+            "title": "Kerminator 2: Judgement Frog",
+            "link": "https://www.newgrounds.com/portal/view/1065203"
+          }
+        ]
+      }
+    ],
+    "weekly": [
+      {
+        "date": "2026-12-02",
+        "build": "2026-12-02T00:00:09-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1065385",
+            "title": "Tankmas ADVENTure 2026",
+            "link": "https://www.newgrounds.com/portal/view/1065385"
+          },
+          {
+            "rank": 2,
+            "id": "1065305",
+            "title": "Advent Chickendar 2026",
+            "link": "https://www.newgrounds.com/portal/view/1065305"
+          },
+          {
+            "rank": 3,
+            "id": "1064894",
+            "title": "forest error",
+            "link": "https://www.newgrounds.com/portal/view/1064894"
+          },
+          {
+            "rank": 4,
+            "id": "1065047",
+            "title": "you cannot walk on those",
+            "link": "https://www.newgrounds.com/portal/view/1065047"
+          },
+          {
+            "rank": 5,
+            "id": "1065052",
+            "title": "Vamp Girl Vagrant",
+            "link": "https://www.newgrounds.com/portal/view/1065052"
+          },
+          {
+            "rank": 6,
+            "id": "1065163",
+            "title": "2026/11/30/20:55",
+            "link": "https://www.newgrounds.com/portal/view/1065163"
+          },
+          {
+            "rank": 7,
+            "id": "1064377",
+            "title": "Celeste Avalanche: proof of concept",
+            "link": "https://www.newgrounds.com/portal/view/1064377"
+          },
+          {
+            "rank": 8,
+            "id": "1064744",
+            "title": "sandwich",
+            "link": "https://www.newgrounds.com/portal/view/1064744"
+          },
+          {
+            "rank": 9,
+            "id": "1064505",
+            "title": "Pass the Gravy III",
+            "link": "https://www.newgrounds.com/portal/view/1064505"
+          },
+          {
+            "rank": 10,
+            "id": "1064939",
+            "title": "Anything Spy Can Do, Sniper Does Better!",
+            "link": "https://www.newgrounds.com/portal/view/1064939"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "build": "2026-11-25T00:00:11-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1063850",
+            "title": "PUNCH PUNCH FOREVER Ep4",
+            "link": "https://www.newgrounds.com/portal/view/1063850"
+          },
+          {
+            "rank": 2,
+            "id": "1063102",
+            "title": "PUNCH PUNCH FOREVER - ENGLISH DUB",
+            "link": "https://www.newgrounds.com/portal/view/1063102"
+          },
+          {
+            "rank": 3,
+            "id": "1063001",
+            "title": "WITCH ARC - KICKSTARTER TRAILER",
+            "link": "https://www.newgrounds.com/portal/view/1063001"
+          },
+          {
+            "rank": 4,
+            "id": "1063534",
+            "title": "Transformation!",
+            "link": "https://www.newgrounds.com/portal/view/1063534"
+          },
+          {
+            "rank": 5,
+            "id": "1063394",
+            "title": "Whiskers n' Mishaps #6 – T h e C o r e",
+            "link": "https://www.newgrounds.com/portal/view/1063394"
+          },
+          {
+            "rank": 6,
+            "id": "1063552",
+            "title": "Thorne Dance",
+            "link": "https://www.newgrounds.com/portal/view/1063552"
+          },
+          {
+            "rank": 7,
+            "id": "1064209",
+            "title": "Pokemon Ruby & Sapphire in 30 minutes ANIMATED",
+            "link": "https://www.newgrounds.com/portal/view/1064209"
+          },
+          {
+            "rank": 8,
+            "id": "1062997",
+            "title": "Hit the Road Dude",
+            "link": "https://www.newgrounds.com/portal/view/1062997"
+          },
+          {
+            "rank": 9,
+            "id": "1063916",
+            "title": "Babcia",
+            "link": "https://www.newgrounds.com/portal/view/1063916"
+          },
+          {
+            "rank": 10,
+            "id": "1063214",
+            "title": "Twilight Princess 20th Anniversary",
+            "link": "https://www.newgrounds.com/portal/view/1063214"
+          }
+        ]
+      }
+    ]
   },
   "images": {
+    "1065385": "https://picon.ngfiles.com/1065000/flash_1065385_card_fallback.jpg",
+    "1065428": "https://picon.ngfiles.com/1065000/flash_1065428_card_fallback.jpg",
+    "1065443": "https://picon.ngfiles.com/1065000/flash_1065443_card_fallback.jpg",
+    "1065425": "https://picon.ngfiles.com/1065000/flash_1065425_card_fallback.jpg",
+    "1065504": "https://picon.ngfiles.com/1065000/flash_1065504_card_fallback.jpg",
     "1065305": "https://picon.ngfiles.com/1065000/flash_1065305_card_fallback.jpg",
+    "1064894": "https://picon.ngfiles.com/1064000/flash_1064894_card_fallback.jpg",
+    "1065047": "https://picon.ngfiles.com/1065000/flash_1065047_card_fallback.jpg",
+    "1065052": "https://picon.ngfiles.com/1065000/flash_1065052_card_fallback.jpg",
     "1065163": "https://picon.ngfiles.com/1065000/flash_1065163_card_fallback.jpg",
+    "1064377": "https://picon.ngfiles.com/1064000/flash_1064377_card_fallback.jpg",
+    "1064744": "https://picon.ngfiles.com/1064000/flash_1064744_card_fallback.jpg",
+    "1064505": "https://picon.ngfiles.com/1064000/flash_1064505_card_fallback.jpg",
+    "1064939": "https://picon.ngfiles.com/1064000/flash_1064939_card_fallback.jpg",
     "1065256": "https://picon.ngfiles.com/1065000/flash_1065256_card_fallback.jpg",
     "1065260": "https://picon.ngfiles.com/1065000/flash_1065260_card_fallback.jpg",
     "1065203": "https://picon.ngfiles.com/1065000/flash_1065203_card_fallback.jpg",
@@ -120,5 +238,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-01T13:28:58+00:00"
+  "updated_at": "2026-12-02T11:51:47+00:00"
 }
