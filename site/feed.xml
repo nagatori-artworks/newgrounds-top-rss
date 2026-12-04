@@ -6,7 +6,52 @@
     <description>Independent RSS of Newgrounds Daily Top 5 and Weekly Top 10, linking to original entries.</description>
     <language>en</language>
     <atom:link href="https://nagatori-artworks.github.io/newgrounds-top-rss/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 04:41:59 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:03:46 +0000</lastBuildDate>
+    <item>
+      <title>【Daily 1位】Meal Disc</title>
+      <link>https://www.newgrounds.com/portal/view/1065820</link>
+      <guid isPermaLink="false">urn:newgrounds:daily:2026-12-04:1065820</guid>
+      <pubDate>Fri, 04 Dec 2026 00:01:05 -0500</pubDate>
+      <category>Daily</category>
+      <media:thumbnail url="https://picon.ngfiles.com/1065000/flash_1065820_card_fallback.jpg" />
+      <description>&lt;a href="https://www.newgrounds.com/portal/view/1065820"&gt;&lt;img src="https://picon.ngfiles.com/1065000/flash_1065820_card_fallback.jpg" alt="Meal Disc"&gt;&lt;/a&gt;&lt;p&gt;Daily #1 / 2026-12-04 (Newgrounds)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>【Daily 2位】Bellkeeper: Vexing Tides (PILOT ANIMATIC)</title>
+      <link>https://www.newgrounds.com/portal/view/1065725</link>
+      <guid isPermaLink="false">urn:newgrounds:daily:2026-12-04:1065725</guid>
+      <pubDate>Fri, 04 Dec 2026 00:01:05 -0500</pubDate>
+      <category>Daily</category>
+      <media:thumbnail url="https://picon.ngfiles.com/1065000/flash_1065725_card_fallback.jpg" />
+      <description>&lt;a href="https://www.newgrounds.com/portal/view/1065725"&gt;&lt;img src="https://picon.ngfiles.com/1065000/flash_1065725_card_fallback.jpg" alt="Bellkeeper: Vexing Tides (PILOT ANIMATIC)"&gt;&lt;/a&gt;&lt;p&gt;Daily #2 / 2026-12-04 (Newgrounds)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>【Daily 3位】The Hitler Paradox</title>
+      <link>https://www.newgrounds.com/portal/view/1065838</link>
+      <guid isPermaLink="false">urn:newgrounds:daily:2026-12-04:1065838</guid>
+      <pubDate>Fri, 04 Dec 2026 00:01:05 -0500</pubDate>
+      <category>Daily</category>
+      <media:thumbnail url="https://picon.ngfiles.com/1065000/flash_1065838_card_fallback.jpg" />
+      <description>&lt;a href="https://www.newgrounds.com/portal/view/1065838"&gt;&lt;img src="https://picon.ngfiles.com/1065000/flash_1065838_card_fallback.jpg" alt="The Hitler Paradox"&gt;&lt;/a&gt;&lt;p&gt;Daily #3 / 2026-12-04 (Newgrounds)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>【Daily 4位】VÁNAGANDR TRAILER</title>
+      <link>https://www.newgrounds.com/portal/view/1065835</link>
+      <guid isPermaLink="false">urn:newgrounds:daily:2026-12-04:1065835</guid>
+      <pubDate>Fri, 04 Dec 2026 00:01:05 -0500</pubDate>
+      <category>Daily</category>
+      <media:thumbnail url="https://picon.ngfiles.com/1065000/flash_1065835_card_fallback.jpg" />
+      <description>&lt;a href="https://www.newgrounds.com/portal/view/1065835"&gt;&lt;img src="https://picon.ngfiles.com/1065000/flash_1065835_card_fallback.jpg" alt="VÁNAGANDR TRAILER"&gt;&lt;/a&gt;&lt;p&gt;Daily #4 / 2026-12-04 (Newgrounds)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>【Daily 5位】Woods Walk</title>
+      <link>https://www.newgrounds.com/portal/view/1065750</link>
+      <guid isPermaLink="false">urn:newgrounds:daily:2026-12-04:1065750</guid>
+      <pubDate>Fri, 04 Dec 2026 00:01:05 -0500</pubDate>
+      <category>Daily</category>
+      <media:thumbnail url="https://picon.ngfiles.com/1065000/flash_1065750_card_fallback.jpg" />
+      <description>&lt;a href="https://www.newgrounds.com/portal/view/1065750"&gt;&lt;img src="https://picon.ngfiles.com/1065000/flash_1065750_card_fallback.jpg" alt="Woods Walk"&gt;&lt;/a&gt;&lt;p&gt;Daily #5 / 2026-12-04 (Newgrounds)&lt;/p&gt;</description>
+    </item>
     <item>
       <title>【Daily 1位】Gildedguy vs Violet (Proposal Animation)</title>
       <link>https://www.newgrounds.com/portal/view/1065654</link>

@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-04",
+        "build": "2026-12-04T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1065820",
+            "title": "Meal Disc",
+            "link": "https://www.newgrounds.com/portal/view/1065820"
+          },
+          {
+            "rank": 2,
+            "id": "1065725",
+            "title": "Bellkeeper: Vexing Tides (PILOT ANIMATIC)",
+            "link": "https://www.newgrounds.com/portal/view/1065725"
+          },
+          {
+            "rank": 3,
+            "id": "1065838",
+            "title": "The Hitler Paradox",
+            "link": "https://www.newgrounds.com/portal/view/1065838"
+          },
+          {
+            "rank": 4,
+            "id": "1065835",
+            "title": "VÁNAGANDR TRAILER",
+            "link": "https://www.newgrounds.com/portal/view/1065835"
+          },
+          {
+            "rank": 5,
+            "id": "1065750",
+            "title": "Woods Walk",
+            "link": "https://www.newgrounds.com/portal/view/1065750"
+          }
+        ]
+      },
+      {
         "date": "2026-12-03",
         "build": "2026-12-03T00:01:05-05:00",
         "items": [
@@ -246,6 +282,11 @@
     ]
   },
   "images": {
+    "1065820": "https://picon.ngfiles.com/1065000/flash_1065820_card_fallback.jpg",
+    "1065725": "https://picon.ngfiles.com/1065000/flash_1065725_card_fallback.jpg",
+    "1065838": "https://picon.ngfiles.com/1065000/flash_1065838_card_fallback.jpg",
+    "1065835": "https://picon.ngfiles.com/1065000/flash_1065835_card_fallback.jpg",
+    "1065750": "https://picon.ngfiles.com/1065000/flash_1065750_card_fallback.jpg",
     "1065654": "https://picon.ngfiles.com/1065000/flash_1065654_card_fallback.jpg",
     "1065647": "https://picon.ngfiles.com/1065000/flash_1065647_card_fallback.jpg",
     "1065678": "https://picon.ngfiles.com/1065000/flash_1065678_card_fallback.jpg",
@@ -279,5 +320,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-04T04:41:59+00:00"
+  "updated_at": "2026-12-04T14:03:46+00:00"
 }
