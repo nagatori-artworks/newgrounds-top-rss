@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-03",
+        "build": "2026-12-03T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1065654",
+            "title": "Gildedguy vs Violet (Proposal Animation)",
+            "link": "https://www.newgrounds.com/portal/view/1065654"
+          },
+          {
+            "rank": 2,
+            "id": "1065647",
+            "title": "Hair 👱‍♀️ (Short)",
+            "link": "https://www.newgrounds.com/portal/view/1065647"
+          },
+          {
+            "rank": 3,
+            "id": "1065678",
+            "title": "Right, Where's the Stiff?",
+            "link": "https://www.newgrounds.com/portal/view/1065678"
+          },
+          {
+            "rank": 4,
+            "id": "1065677",
+            "title": "PUMP IT",
+            "link": "https://www.newgrounds.com/portal/view/1065677"
+          },
+          {
+            "rank": 5,
+            "id": "1065511",
+            "title": "Byeol is elsewhere.",
+            "link": "https://www.newgrounds.com/portal/view/1065511"
+          }
+        ]
+      },
+      {
         "date": "2026-12-02",
         "build": "2026-12-02T00:01:05-05:00",
         "items": [
@@ -210,6 +246,11 @@
     ]
   },
   "images": {
+    "1065654": "https://picon.ngfiles.com/1065000/flash_1065654_card_fallback.jpg",
+    "1065647": "https://picon.ngfiles.com/1065000/flash_1065647_card_fallback.jpg",
+    "1065678": "https://picon.ngfiles.com/1065000/flash_1065678_card_fallback.jpg",
+    "1065677": "https://picon.ngfiles.com/1065000/flash_1065677_card_fallback.jpg",
+    "1065511": "https://picon.ngfiles.com/1065000/flash_1065511_card_fallback.jpg",
     "1065385": "https://picon.ngfiles.com/1065000/flash_1065385_card_fallback.jpg",
     "1065428": "https://picon.ngfiles.com/1065000/flash_1065428_card_fallback.jpg",
     "1065443": "https://picon.ngfiles.com/1065000/flash_1065443_card_fallback.jpg",
@@ -238,5 +279,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-02T11:51:47+00:00"
+  "updated_at": "2026-12-04T04:41:59+00:00"
 }
