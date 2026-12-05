@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-05",
+        "build": "2026-12-05T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1066067",
+            "title": "SWILL",
+            "link": "https://www.newgrounds.com/portal/view/1066067"
+          },
+          {
+            "rank": 2,
+            "id": "1065989",
+            "title": "It's Getting Cold Outside",
+            "link": "https://www.newgrounds.com/portal/view/1065989"
+          },
+          {
+            "rank": 3,
+            "id": "1065975",
+            "title": "JollyWorld",
+            "link": "https://www.newgrounds.com/portal/view/1065975"
+          },
+          {
+            "rank": 4,
+            "id": "1065889",
+            "title": "sonic parody.",
+            "link": "https://www.newgrounds.com/portal/view/1065889"
+          },
+          {
+            "rank": 5,
+            "id": "1065931",
+            "title": "peanuts_short#2",
+            "link": "https://www.newgrounds.com/portal/view/1065931"
+          }
+        ]
+      },
+      {
         "date": "2026-12-04",
         "build": "2026-12-04T00:01:05-05:00",
         "items": [
@@ -282,6 +318,11 @@
     ]
   },
   "images": {
+    "1066067": "https://picon.ngfiles.com/1066000/flash_1066067_card_fallback.jpg",
+    "1065989": "https://picon.ngfiles.com/1065000/flash_1065989_card_fallback.jpg",
+    "1065975": "https://picon.ngfiles.com/1065000/flash_1065975_card_fallback.jpg",
+    "1065889": "https://picon.ngfiles.com/1065000/flash_1065889_card_fallback.jpg",
+    "1065931": "https://picon.ngfiles.com/1065000/flash_1065931_card_fallback.jpg",
     "1065820": "https://picon.ngfiles.com/1065000/flash_1065820_card_fallback.jpg",
     "1065725": "https://picon.ngfiles.com/1065000/flash_1065725_card_fallback.jpg",
     "1065838": "https://picon.ngfiles.com/1065000/flash_1065838_card_fallback.jpg",
@@ -320,5 +361,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-04T14:03:46+00:00"
+  "updated_at": "2026-12-05T12:26:06+00:00"
 }
