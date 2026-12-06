@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-06",
+        "build": "2026-12-06T00:01:05-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1066264",
+            "title": "Rayman Jaguar Intro but in 3D",
+            "link": "https://www.newgrounds.com/portal/view/1066264"
+          },
+          {
+            "rank": 2,
+            "id": "1066219",
+            "title": "HOW TO PYRITE OCARINA OF TIME",
+            "link": "https://www.newgrounds.com/portal/view/1066219"
+          },
+          {
+            "rank": 3,
+            "id": "1066302",
+            "title": "Welcome to Atom Park!",
+            "link": "https://www.newgrounds.com/portal/view/1066302"
+          },
+          {
+            "rank": 4,
+            "id": "1066088",
+            "title": "THE BIG FAKIE",
+            "link": "https://www.newgrounds.com/portal/view/1066088"
+          },
+          {
+            "rank": 5,
+            "id": "1066106",
+            "title": "GO! HEGI! GO!",
+            "link": "https://www.newgrounds.com/portal/view/1066106"
+          }
+        ]
+      },
+      {
         "date": "2026-12-05",
         "build": "2026-12-05T00:01:05-05:00",
         "items": [
@@ -318,6 +354,11 @@
     ]
   },
   "images": {
+    "1066264": "https://picon.ngfiles.com/1066000/flash_1066264_card_fallback.jpg",
+    "1066219": "https://picon.ngfiles.com/1066000/flash_1066219_card_fallback.jpg",
+    "1066302": "https://picon.ngfiles.com/1066000/flash_1066302_card_fallback.jpg",
+    "1066088": "https://picon.ngfiles.com/1066000/flash_1066088_card_fallback.jpg",
+    "1066106": "https://picon.ngfiles.com/1066000/flash_1066106_card_fallback.jpg",
     "1066067": "https://picon.ngfiles.com/1066000/flash_1066067_card_fallback.jpg",
     "1065989": "https://picon.ngfiles.com/1065000/flash_1065989_card_fallback.jpg",
     "1065975": "https://picon.ngfiles.com/1065000/flash_1065975_card_fallback.jpg",
@@ -361,5 +402,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-05T12:26:06+00:00"
+  "updated_at": "2026-12-06T12:22:25+00:00"
 }
