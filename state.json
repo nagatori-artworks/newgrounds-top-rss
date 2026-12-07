@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-07",
+        "build": "2026-12-07T00:01:06-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1066513",
+            "title": "PaPaw's Dairy Farm",
+            "link": "https://www.newgrounds.com/portal/view/1066513"
+          },
+          {
+            "rank": 2,
+            "id": "1066408",
+            "title": "A Trip After Fall",
+            "link": "https://www.newgrounds.com/portal/view/1066408"
+          },
+          {
+            "rank": 3,
+            "id": "1066280",
+            "title": "Diagnosis Diva!",
+            "link": "https://www.newgrounds.com/portal/view/1066280"
+          },
+          {
+            "rank": 4,
+            "id": "1066423",
+            "title": "Aidan DeFrehn's Demo Reel (2026)",
+            "link": "https://www.newgrounds.com/portal/view/1066423"
+          },
+          {
+            "rank": 5,
+            "id": "1066271",
+            "title": "Fitness Freak",
+            "link": "https://www.newgrounds.com/portal/view/1066271"
+          }
+        ]
+      },
+      {
         "date": "2026-12-06",
         "build": "2026-12-06T00:01:05-05:00",
         "items": [
@@ -354,6 +390,11 @@
     ]
   },
   "images": {
+    "1066513": "https://picon.ngfiles.com/1066000/flash_1066513_card_fallback.jpg",
+    "1066408": "https://picon.ngfiles.com/1066000/flash_1066408_card_fallback.jpg",
+    "1066280": "https://picon.ngfiles.com/1066000/flash_1066280_card_fallback.jpg",
+    "1066423": "https://picon.ngfiles.com/1066000/flash_1066423_card_fallback.jpg",
+    "1066271": "https://picon.ngfiles.com/1066000/flash_1066271_card_fallback.jpg",
     "1066264": "https://picon.ngfiles.com/1066000/flash_1066264_card_fallback.jpg",
     "1066219": "https://picon.ngfiles.com/1066000/flash_1066219_card_fallback.jpg",
     "1066302": "https://picon.ngfiles.com/1066000/flash_1066302_card_fallback.jpg",
@@ -402,5 +443,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-06T12:22:25+00:00"
+  "updated_at": "2026-12-07T13:59:17+00:00"
 }
