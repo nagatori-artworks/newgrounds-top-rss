@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-08",
+        "build": "2026-12-08T00:01:06-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1066542",
+            "title": "passengerprincess - DOG SHOW (animation by PIXELSTAY)",
+            "link": "https://www.newgrounds.com/portal/view/1066542"
+          },
+          {
+            "rank": 2,
+            "id": "1066535",
+            "title": "KAHL'S KULT S1E1: \"Wait, Who's That Guy!?\" [PILOT]",
+            "link": "https://www.newgrounds.com/portal/view/1066535"
+          },
+          {
+            "rank": 3,
+            "id": "1066634",
+            "title": "Orange You Glad",
+            "link": "https://www.newgrounds.com/portal/view/1066634"
+          },
+          {
+            "rank": 4,
+            "id": "1066691",
+            "title": "This Happens A Lot.",
+            "link": "https://www.newgrounds.com/portal/view/1066691"
+          },
+          {
+            "rank": 5,
+            "id": "1066641",
+            "title": "SNL",
+            "link": "https://www.newgrounds.com/portal/view/1066641"
+          }
+        ]
+      },
+      {
         "date": "2026-12-07",
         "build": "2026-12-07T00:01:06-05:00",
         "items": [
@@ -390,6 +426,11 @@
     ]
   },
   "images": {
+    "1066542": "https://picon.ngfiles.com/1066000/flash_1066542_card_fallback.jpg",
+    "1066535": "https://picon.ngfiles.com/1066000/flash_1066535_card_fallback.jpg",
+    "1066634": "https://picon.ngfiles.com/1066000/flash_1066634_card_fallback.jpg",
+    "1066691": "https://picon.ngfiles.com/1066000/flash_1066691_card_fallback.jpg",
+    "1066641": "https://picon.ngfiles.com/1066000/flash_1066641_card_fallback.jpg",
     "1066513": "https://picon.ngfiles.com/1066000/flash_1066513_card_fallback.jpg",
     "1066408": "https://picon.ngfiles.com/1066000/flash_1066408_card_fallback.jpg",
     "1066280": "https://picon.ngfiles.com/1066000/flash_1066280_card_fallback.jpg",
@@ -443,5 +484,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-07T13:59:17+00:00"
+  "updated_at": "2026-12-08T14:46:51+00:00"
 }
