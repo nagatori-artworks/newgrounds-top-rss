@@ -2,6 +2,42 @@
   "rankings": {
     "daily": [
       {
+        "date": "2026-12-10",
+        "build": "2026-12-10T00:01:07-05:00",
+        "items": [
+          {
+            "rank": 1,
+            "id": "1067028",
+            "title": "Betilla's Advice",
+            "link": "https://www.newgrounds.com/portal/view/1067028"
+          },
+          {
+            "rank": 2,
+            "id": "1066906",
+            "title": "RAM♪ - NOW OR NEVER",
+            "link": "https://www.newgrounds.com/portal/view/1066906"
+          },
+          {
+            "rank": 3,
+            "id": "1066825",
+            "title": "Ninja Tom",
+            "link": "https://www.newgrounds.com/portal/view/1066825"
+          },
+          {
+            "rank": 4,
+            "id": "1066895",
+            "title": "Super Present Swap",
+            "link": "https://www.newgrounds.com/portal/view/1066895"
+          },
+          {
+            "rank": 5,
+            "id": "1066887",
+            "title": "Trying To Find - Hand Models",
+            "link": "https://www.newgrounds.com/portal/view/1066887"
+          }
+        ]
+      },
+      {
         "date": "2026-12-09",
         "build": "2026-12-09T00:01:05-05:00",
         "items": [
@@ -252,42 +288,6 @@
             "link": "https://www.newgrounds.com/portal/view/1065511"
           }
         ]
-      },
-      {
-        "date": "2026-12-02",
-        "build": "2026-12-02T00:01:05-05:00",
-        "items": [
-          {
-            "rank": 1,
-            "id": "1065385",
-            "title": "Tankmas ADVENTure 2026",
-            "link": "https://www.newgrounds.com/portal/view/1065385"
-          },
-          {
-            "rank": 2,
-            "id": "1065428",
-            "title": "Bear 🐔",
-            "link": "https://www.newgrounds.com/portal/view/1065428"
-          },
-          {
-            "rank": 3,
-            "id": "1065443",
-            "title": "Don't Kill the Wizard",
-            "link": "https://www.newgrounds.com/portal/view/1065443"
-          },
-          {
-            "rank": 4,
-            "id": "1065425",
-            "title": "Department of Ritual Compliance",
-            "link": "https://www.newgrounds.com/portal/view/1065425"
-          },
-          {
-            "rank": 5,
-            "id": "1065504",
-            "title": "ONGEZELLIG - SNOWBALLS (2026)",
-            "link": "https://www.newgrounds.com/portal/view/1065504"
-          }
-        ]
       }
     ],
     "weekly": [
@@ -495,6 +495,15 @@
     "1065256": "https://picon.ngfiles.com/1065000/flash_1065256_card_fallback.jpg",
     "1065260": "https://picon.ngfiles.com/1065000/flash_1065260_card_fallback.jpg",
     "1065203": "https://picon.ngfiles.com/1065000/flash_1065203_card_fallback.jpg",
+    "1065428": "https://picon.ngfiles.com/1065000/flash_1065428_card_fallback.jpg",
+    "1065443": "https://picon.ngfiles.com/1065000/flash_1065443_card_fallback.jpg",
+    "1065425": "https://picon.ngfiles.com/1065000/flash_1065425_card_fallback.jpg",
+    "1065504": "https://picon.ngfiles.com/1065000/flash_1065504_card_fallback.jpg",
+    "1067028": "https://picon.ngfiles.com/1067000/flash_1067028_card_fallback.jpg",
+    "1066906": "https://picon.ngfiles.com/1066000/flash_1066906_card_fallback.jpg",
+    "1066825": "https://picon.ngfiles.com/1066000/flash_1066825_card_fallback.jpg",
+    "1066895": "https://picon.ngfiles.com/1066000/flash_1066895_card_fallback.jpg",
+    "1066887": "https://picon.ngfiles.com/1066000/flash_1066887_card_fallback.jpg",
     "1066803": "https://picon.ngfiles.com/1066000/flash_1066803_card_fallback.jpg",
     "1066855": "https://picon.ngfiles.com/1066000/flash_1066855_card_fallback.jpg",
     "1066900": "https://picon.ngfiles.com/1066000/flash_1066900_card_fallback.jpg",
@@ -531,10 +540,6 @@
     "1065677": "https://picon.ngfiles.com/1065000/flash_1065677_card_fallback.jpg",
     "1065511": "https://picon.ngfiles.com/1065000/flash_1065511_card_fallback.jpg",
     "1065385": "https://picon.ngfiles.com/1065000/flash_1065385_card_fallback.jpg",
-    "1065428": "https://picon.ngfiles.com/1065000/flash_1065428_card_fallback.jpg",
-    "1065443": "https://picon.ngfiles.com/1065000/flash_1065443_card_fallback.jpg",
-    "1065425": "https://picon.ngfiles.com/1065000/flash_1065425_card_fallback.jpg",
-    "1065504": "https://picon.ngfiles.com/1065000/flash_1065504_card_fallback.jpg",
     "1065305": "https://picon.ngfiles.com/1065000/flash_1065305_card_fallback.jpg",
     "1064894": "https://picon.ngfiles.com/1064000/flash_1064894_card_fallback.jpg",
     "1065047": "https://picon.ngfiles.com/1065000/flash_1065047_card_fallback.jpg",
@@ -555,5 +560,5 @@
     "1063916": "https://picon.ngfiles.com/1063000/flash_1063916_card_fallback.jpg",
     "1063214": "https://picon.ngfiles.com/1063000/flash_1063214_card_fallback.jpg"
   },
-  "updated_at": "2026-12-09T17:10:57+00:00"
+  "updated_at": "2026-12-10T18:44:20+00:00"
 }
